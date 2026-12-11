@@ -12,7 +12,7 @@ const NAV_ITEMS: { id: AppView; label: string }[] = [
   { id: 'presentacion', label: 'Presentación' },
   { id: 'simuladores', label: 'Simuladores' },
   { id: 'equipos', label: 'Retos y Equipos' },
-  { id: 'agenda', label: 'Agenda 8–12h' },
+  { id: 'agenda', label: 'Ruta del Taller' },
 ];
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -22,7 +22,11 @@ export const TopBar: React.FC<TopBarProps> = ({
   onToggleFullscreen,
 }) => {
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95">
+    <header
+      className={`${
+        activeView !== 'presentacion' ? 'sticky top-0 z-30 md:static' : ''
+      } border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-950/95`}
+    >
       <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-8 px-6 py-3.5">
         <button
           type="button"

@@ -13,7 +13,7 @@ const ROTATING_ROLES = [
   {
     name: 'Piloto de Código',
     summary: 'Opera el teclado y ejecuta el archivo .py en Thonny o VS Code.',
-    rule: 'Rota en cada nuevo bloque horario.',
+    rule: 'Rota al iniciar cada nuevo bloque.',
   },
   {
     name: 'Arquitecto de Pines / Lógica',
@@ -27,16 +27,16 @@ const ROTATING_ROLES = [
   },
   {
     name: 'Vocero de Mesa',
-    summary: 'Presenta el prototipo en la demo de 2 minutos y explica qué modificaron.',
+    summary: 'Presenta el prototipo del equipo y explica qué modificaron.',
     rule: 'Comparte descubrimientos con el resto de profesores.',
   },
 ];
 
 const CHALLENGE_MILESTONES = [
-  { id: 'reto-1', label: 'Reto 1 · Semáforo RGB (09:05)', xp: 100 },
-  { id: 'reto-2', label: 'Reto 2 · Sonda Turbo (10:15)', xp: 150 },
-  { id: 'reto-3', label: 'Reto 3 · Colisiones Rect (11:05)', xp: 200 },
-  { id: 'torneo', label: 'Torneo Final · Mod Propio (11:45)', xp: 250 },
+  { id: 'reto-1', label: 'Reto 1 · Semáforo RGB', xp: 100 },
+  { id: 'reto-2', label: 'Reto 2 · Sonda Turbo', xp: 150 },
+  { id: 'reto-3', label: 'Reto 3 · Colisiones Rect', xp: 200 },
+  { id: 'torneo', label: 'Torneo Final · Mod Propio', xp: 250 },
 ];
 
 export const TeamGamificationView: React.FC<TeamGamificationViewProps> = ({

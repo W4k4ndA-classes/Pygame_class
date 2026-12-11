@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import {
-  AlertTriangle,
   Award,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Cpu,
   Eye,
   EyeOff,
-  Lightbulb,
   Users,
 } from 'lucide-react';
 import {
@@ -27,18 +27,20 @@ import {
 
 interface SlideViewProps {
   slide: SlideDefinition;
-  showNotes: boolean;
+  totalSlides: number;
   teams: TeamScore[];
   onAwardXp: (teamId: string, amount: number, challengeId?: string) => void;
+  onPrevSlide: () => void;
   onNextSlide: () => void;
   onGoToTeams: () => void;
 }
 
 export const SlideView: React.FC<SlideViewProps> = ({
   slide,
-  showNotes,
+  totalSlides,
   teams,
   onAwardXp,
+  onPrevSlide,
   onNextSlide,
   onGoToTeams,
 }) => {
@@ -58,8 +60,6 @@ export const SlideView: React.FC<SlideViewProps> = ({
           <span className="font-semibold text-blue-700 dark:text-blue-400">
             {slide.blockLabel}
           </span>
-          <span aria-hidden="true">·</span>
-          <span className="font-mono tabular-nums">{slide.timeRange}</span>
           <span aria-hidden="true">·</span>
           <span className="tabular-nums">Diapositiva {slide.number} de 12</span>
         </div>
@@ -138,7 +138,7 @@ export const SlideView: React.FC<SlideViewProps> = ({
           {/* 4-column workshop overview strip below hero */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { metric: '08:00 – 12:00', label: 'Duración total (4 horas con pausa de 15 min)' },
+              { metric: 'Python + Pygame', label: 'Prototipado rápido con código abierto y ligero' },
               { metric: '0 experiencia', label: 'Requisito previo en programación requerido' },
               { metric: '3 Retos + Torneo', label: 'Desafíos grupales con puntaje XP en vivo' },
               { metric: '1 Juego Real', label: 'Prototipo funcional ejecutable en cualquier PC' },
@@ -440,7 +440,7 @@ export const SlideView: React.FC<SlideViewProps> = ({
               <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
                 <Code2 className="h-4 w-4" />
                 <span>
-                  {showSolution ? 'Solución de referencia (para el docente)' : 'Plantilla inicial del grupo'}
+                  {showSolution ? 'Solución de referencia' : 'Plantilla inicial del grupo'}
                 </span>
               </div>
               <button
@@ -478,7 +478,7 @@ export const SlideView: React.FC<SlideViewProps> = ({
             <SimulatorFullGame />
             <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
-                Ideas de Modificación Libre por Equipo (15 min)
+                Ideas de Modificación Libre por Equipo
               </h3>
               <ul className="mt-2 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
                 <li>1. Cambiar el tamaño y color del jugador o aumentar la velocidad del Turbo a 11.</li>
@@ -542,47 +542,32 @@ export const SlideView: React.FC<SlideViewProps> = ({
         </div>
       )}
 
-      {/* Collapsible Presenter Guide */}
-      {showNotes && (
-        <aside
-          aria-label="Guía del docente"
-          className="rounded-xl border border-slate-300 bg-slate-100 p-5 dark:border-slate-700 dark:bg-slate-900"
+      {/* Bottom Slide Pager */}
+      <div className="flex items-center justify-between gap-4 border-t border-slate-200 pt-5 dark:border-slate-800">
+        <button
+          type="button"
+          onClick={onPrevSlide}
+          disabled={slide.number === 1}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
         >
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-800 dark:text-blue-400">
-                <Lightbulb className="h-4 w-4" />
-                <span>Puntos clave para explicar</span>
-              </div>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                {slide.presenterNotes.talkingPoints.map((p) => (
-                  <li key={p}>• {p}</li>
-                ))}
-              </ul>
-            </div>
+          <ChevronLeft className="h-4 w-4" />
+          <span>Diapositiva anterior</span>
+        </button>
 
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-400">
-                <Users className="h-4 w-4" />
-                <span>Dinámica grupal sugerida</span>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                {slide.presenterNotes.groupDynamicTip}
-              </p>
-            </div>
+        <span className="text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
+          {slide.number} / {totalSlides}
+        </span>
 
-            <div>
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-400">
-                <AlertTriangle className="h-4 w-4" />
-                <span>Error común a vigilar</span>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                {slide.presenterNotes.commonPitfall}
-              </p>
-            </div>
-          </div>
-        </aside>
-      )}
+        <button
+          type="button"
+          onClick={onNextSlide}
+          disabled={slide.number === totalSlides}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-800 disabled:opacity-40 dark:bg-blue-600 dark:hover:bg-blue-500 whitespace-nowrap shrink-0"
+        >
+          <span>Siguiente diapositiva</span>
+          <ChevronRight className="h-4 w-4" />
+        </button>
+      </div>
     </div>
   );
 };

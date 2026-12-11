@@ -13,7 +13,6 @@ const STORAGE_KEY = 'laboratorio_pygame_teams_v1';
 export default function App() {
   const [activeView, setActiveView] = useState<AppView>('presentacion');
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
-  const [showNotes, setShowNotes] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -55,12 +54,23 @@ export default function App() {
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handlePrevSlide = useCallback(() => {
     setCurrentSlideIndex((i) => Math.max(0, i - 1));
+    scrollToTop();
   }, []);
 
   const handleNextSlide = useCallback(() => {
     setCurrentSlideIndex((i) => Math.min(SLIDES.length - 1, i + 1));
+    scrollToTop();
+  }, []);
+
+  const handleSelectSlide = useCallback((idx: number) => {
+    setCurrentSlideIndex(idx);
+    scrollToTop();
   }, []);
 
   useEffect(() => {
@@ -123,35 +133,36 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
-      <TopBar
-        activeView={activeView}
-        onChangeView={setActiveView}
-        isFullscreen={isFullscreen}
-        onToggleFullscreen={handleToggleFullscreen}
-      />
-
-      {activeView === 'presentacion' && (
-        <WorkshopToolbar
-          currentSlideIndex={currentSlideIndex}
-          totalSlides={SLIDES.length}
-          onPrevSlide={handlePrevSlide}
-          onNextSlide={handleNextSlide}
-          onSelectSlide={setCurrentSlideIndex}
-          showNotes={showNotes}
-          onToggleNotes={() => setShowNotes((n) => !n)}
-          isDarkMode={isDarkMode}
-          onToggleDarkMode={() => setIsDarkMode((d) => !d)}
-          suggestedMinutes={suggestedMinutes}
+      <div className="contents md:block md:sticky md:top-0 md:z-30">
+        <TopBar
+          activeView={activeView}
+          onChangeView={setActiveView}
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={handleToggleFullscreen}
         />
-      )}
+
+        {activeView === 'presentacion' && (
+          <WorkshopToolbar
+            currentSlideIndex={currentSlideIndex}
+            totalSlides={SLIDES.length}
+            onPrevSlide={handlePrevSlide}
+            onNextSlide={handleNextSlide}
+            onSelectSlide={handleSelectSlide}
+            isDarkMode={isDarkMode}
+            onToggleDarkMode={() => setIsDarkMode((d) => !d)}
+            suggestedMinutes={suggestedMinutes}
+          />
+        )}
+      </div>
 
       <main className="flex-1">
         {activeView === 'presentacion' && (
           <SlideView
             slide={currentSlide}
-            showNotes={showNotes}
+            totalSlides={SLIDES.length}
             teams={teams}
             onAwardXp={handleAwardXp}
+            onPrevSlide={handlePrevSlide}
             onNextSlide={handleNextSlide}
             onGoToTeams={() => setActiveView('equipos')}
           />
@@ -181,7 +192,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white px-6 py-4 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4">
           <div>
-            Laboratorio Pygame · Taller de Desarrollo de Videojuegos con Python (08:00 – 12:00)
+            Laboratorio Pygame · Taller de Desarrollo de Videojuegos con Python
           </div>
           <div className="flex items-center gap-4">
             <button
@@ -189,7 +200,7 @@ export default function App() {
               onClick={() => setActiveView('agenda')}
               className="hover:text-slate-900 dark:hover:text-slate-200"
             >
-              Ver agenda completa
+              Ver ruta del taller
             </button>
             <button
               type="button"

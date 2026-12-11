@@ -20,10 +20,10 @@ export const AgendaView: React.FC<AgendaViewProps> = ({ onJumpToSlide }) => {
     <div className="mx-auto max-w-[1360px] space-y-8 px-6 py-8">
       <div className="border-b border-slate-200 pb-6 dark:border-slate-800">
         <div className="text-xs font-medium text-blue-700 dark:text-blue-400">
-          Cronograma de 4 Horas · 08:00 AM a 12:00 PM
+          Módulos del Taller · De los Circuitos al Videojuego
         </div>
         <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-          Ruta Pedagógica del Taller
+          Ruta del Taller
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
           Estructura diseñada para docentes de electrónica sin experiencia previa en software: bloques cortos de analogía física seguidos de experimentación inmediata en grupo.
@@ -40,13 +40,9 @@ export const AgendaView: React.FC<AgendaViewProps> = ({ onJumpToSlide }) => {
             >
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="font-mono font-semibold tabular-nums text-blue-700 dark:text-blue-400">
-                    {block.time}
+                  <span className="font-semibold text-blue-700 dark:text-blue-400">
+                    {TYPE_LABELS[block.type]}
                   </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{block.duration}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{TYPE_LABELS[block.type]}</span>
                 </div>
                 <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
                   {block.title}
@@ -74,7 +70,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({ onJumpToSlide }) => {
             <div className="flex items-center gap-2">
               <Terminal className="h-4 w-4 text-blue-700 dark:text-blue-400" />
               <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                Preparación de Equipos (Antes de las 08:00 AM)
+                Preparación de Equipos (Lista de Verificación)
               </h2>
             </div>
             <ul className="mt-3 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
@@ -103,7 +99,7 @@ export const AgendaView: React.FC<AgendaViewProps> = ({ onJumpToSlide }) => {
 
           <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
             <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-              Atajos de teclado para el presentador
+              Atajos de teclado útiles
             </h3>
             <dl className="mt-3 space-y-2 text-xs">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">

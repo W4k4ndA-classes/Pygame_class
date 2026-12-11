@@ -66,19 +66,15 @@ export const DEFAULT_TEAMS: TeamScore[] = [
 export const AGENDA_BLOCKS: AgendaBlock[] = [
   {
     id: 'b1',
-    time: '08:00 – 09:00',
-    duration: '60 min',
     title: 'Bloque 1 · Del Protoboard a Python y Primer Encendido',
     type: 'teoria',
     description:
-      'Por qué Python lidera el prototipado rápido, equivalencias hardware-software en 15 minutos y creación de la primera ventana Pygame con mezcla RGB.',
+      'Por qué Python lidera el prototipado rápido, equivalencias hardware-software y creación de la primera ventana Pygame con mezcla RGB.',
     deliverable: 'Reto 1: Semáforo de laboratorio interactivo por teclado.',
     targetSlideIndex: 0,
   },
   {
     id: 'b2',
-    time: '09:00 – 10:00',
-    duration: '60 min',
     title: 'Bloque 2 · El Reloj a 60 Hz y Sensores de Entrada',
     type: 'practica',
     description:
@@ -87,20 +83,7 @@ export const AGENDA_BLOCKS: AgendaBlock[] = [
     targetSlideIndex: 5,
   },
   {
-    id: 'break',
-    time: '10:00 – 10:15',
-    duration: '15 min',
-    title: 'Pausa de Café e Intercambio entre Mesas',
-    type: 'pausa',
-    description:
-      'Descanso breve. Los equipos prueban los prototipos de las mesas vecinas e intercambian ideas de diseño.',
-    deliverable: 'Recarga de energía y revisión de marcadores XP.',
-    targetSlideIndex: 7,
-  },
-  {
     id: 'b3',
-    time: '10:15 – 11:15',
-    duration: '60 min',
     title: 'Bloque 3 · Física, Colisiones Rect y Máquina de Estados',
     type: 'reto',
     description:
@@ -110,12 +93,10 @@ export const AGENDA_BLOCKS: AgendaBlock[] = [
   },
   {
     id: 'b4',
-    time: '11:15 – 12:00',
-    duration: '45 min',
     title: 'Bloque 4 · Juego Completo, Torneo Express y Puente a Arduino',
     type: 'torneo',
     description:
-      'Integración de marcador HUD, sonidos retro, personalización libre por equipos, torneo de 2 minutos por mesa y hoja de ruta hacia hardware real (pyserial / GPIO).',
+      'Integración de marcador HUD, sonidos retro, personalización libre por equipos, torneo amistoso y hoja de ruta hacia hardware real (pyserial / GPIO).',
     deliverable: 'Videojuego "Cazador de Electrones" funcional y premiación.',
     targetSlideIndex: 10,
   },
@@ -126,34 +107,21 @@ export const SLIDES: SlideDefinition[] = [
     id: 'slide-1-hero',
     number: 1,
     blockLabel: 'Bloque 1 · Bienvenida y Visión',
-    timeRange: '08:00 – 08:15',
     title: 'Del Protoboard al Videojuego con Python y Pygame',
     subtitle:
-      'Ya dominan circuitos, señales y lógica secuencial. Hoy convertirán esa intuición en un videojuego funcional en menos de 4 horas, usando Python como protoboard digital.',
+      'Ya dominan circuitos, señales y lógica secuencial. Hoy convertirán esa intuición en un videojuego funcional paso a paso, usando Python como protoboard digital.',
     kind: 'hero',
     keyTakeaways: [
       'No necesitas saber programar de memoria: pensarás en señales, estados y ciclos de reloj.',
-      'Python es al software lo que la protoboard es a la electrónica: pruebas ideas en minutos sin soldar.',
-      'Trabajarán en mesas colaborativas de 3–4 docentes con roles rotativos y retos cronometrados.',
+      'Python es al software lo que la protoboard es a la electrónica: pruebas ideas al instante sin soldar.',
+      'Trabajarán en mesas colaborativas de 3–4 participantes con roles rotativos y desafíos prácticos.',
     ],
-    presenterNotes: {
-      talkingPoints: [
-        'Dar la bienvenida y validar la experiencia del grupo: diseñar un circuito ya es programar en paralelo.',
-        'Formar 4 mesas/equipos ahora mismo y elegir un nombre técnico (pueden editarlos en la pestaña Retos y Equipos).',
-        'Explicar la meta de las 12:00 PM: cada mesa tendrá su propio juego jugable funcionando en vivo.',
-      ],
-      groupDynamicTip:
-        'Pide que cada mesa elija hoy su primer "Piloto de Teclado" (quien escribe) y un "Copiloto de Lógica" (quien revisa). Rotarán en cada bloque.',
-      commonPitfall:
-        'Miedo inicial a la sintaxis. Asegúrales que copiar, modificar y experimentar con valores es la forma correcta de aprender.',
-    },
   },
   {
     id: 'slide-2-translator',
     number: 2,
     blockLabel: 'Bloque 1 · Python para Electrónica',
-    timeRange: '08:15 – 08:30',
-    title: 'Python en 15 Minutos: Tu Diccionario Hardware → Software',
+    title: 'Python Esencial: Tu Diccionario Hardware → Software',
     subtitle:
       'Haz clic en cada concepto electrónico a la izquierda para revelar su equivalente directo en código Python real. No hay magia oculta: es la misma lógica que ya enseñas.',
     kind: 'hardware-translator',
@@ -162,22 +130,11 @@ export const SLIDES: SlideDefinition[] = [
       'La sangría de 4 espacios agrupa bloques igual que las llaves o los subsistemas en un esquemático.',
       'Los comentarios con # son anotaciones en el plano: Python los ignora, pero ayudan al equipo.',
     ],
-    presenterNotes: {
-      talkingPoints: [
-        'Recorre los 5 conceptos interactivos en orden: Variables → Condicionales → Bucle while → Listas → Funciones.',
-        'Enfatiza que `=` significa "guardar valor en el registro", mientras que `==` significa "comparar dos señales".',
-      ],
-      groupDynamicTip:
-        'Haz una micro-dinámica oral de 2 minutos: pregunta a una mesa qué símbolo usarían en un circuito para un `if/else` (un comparador o multiplexor).',
-      commonPitfall:
-        'Confundir `=` (asignación) con `==` (comparación), u olvidar los dos puntos `:` al final de `if` y `while`.',
-    },
   },
   {
     id: 'slide-3-prototyping',
     number: 3,
     blockLabel: 'Bloque 1 · Prototipado Rápido',
-    timeRange: '08:30 – 08:45',
     title: 'Por qué Python + Pygame es el Rey del Prototipado Rápido',
     subtitle:
       'Comparativa real entre compilar en motores pesados y prototipar mecánicas jugables en 20 líneas de Python puro.',
@@ -232,22 +189,11 @@ pygame.quit()`,
         explanation: 'Muestra de golpe todo lo dibujado en el buffer oculto para evitar parpadeo.',
       },
     ],
-    presenterNotes: {
-      talkingPoints: [
-        'Haz clic en las líneas anotadas del código para mostrar cómo cada instrucción equivale a encender un periférico.',
-        'Explica el truco del doble buffer en display.flip(): dibujas en la pizarra trasera y la giras 60 veces por segundo.',
-      ],
-      groupDynamicTip:
-        'Pide a los equipos abrir su editor (VS Code o Thonny) y verificar que `import pygame` funcione sin errores antes del primer simulador.',
-      commonPitfall:
-        'Olvidar `pygame.display.flip()` hace que la pantalla quede totalmente negra aunque el código de dibujo esté bien.',
-    },
   },
   {
     id: 'slide-4-sim-rgb',
     number: 4,
     blockLabel: 'Bloque 1 · Laboratorio Interactivo 1',
-    timeRange: '08:45 – 09:05',
     title: 'Osciloscopio XY y Control PWM de Color RGB en Pygame',
     subtitle:
       'Manipula los tres canales de color (0–255), la posición (x, y) y la frecuencia del reloj. Observa cómo el código Python y el lienzo responden al instante.',
@@ -257,25 +203,14 @@ pygame.quit()`,
       'El eje X crece hacia la derecha, pero atención: el eje Y crece hacia abajo (barrido tipo osciloscopio/TV CRT).',
       'La función reloj.tick(FPS) regula la frecuencia del bucle para que el movimiento sea suave.',
     ],
-    presenterNotes: {
-      talkingPoints: [
-        'Demuestra en vivo cómo (255, 255, 0) da amarillo, igual que encender los diodos Rojo y Verde de un LED RGB.',
-        'Mueve el deslizador Y hacia 0 para mostrar que Y=0 es el borde superior, no el inferior como en plano cartesiano.',
-      ],
-      groupDynamicTip:
-        'Pregunta rápida entre mesas: "¿Qué tupla RGB necesitan para obtener cian puro?" La primera mesa que responda (0, 255, 255) gana +25 XP.',
-      commonPitfall:
-        'Pasar valores mayores a 255 o negativos en RGB lanza un ValueError inmediato en Pygame.',
-    },
   },
   {
     id: 'slide-5-challenge-1',
     number: 5,
     blockLabel: 'Bloque 1 · Reto Grupal 1',
-    timeRange: '09:05 – 09:25',
     title: 'Desafío 1: Semáforo de Laboratorio por Pulsadores',
     subtitle:
-      'Primer reto colaborativo cronometrado. En grupos de 3 o 4, modifiquen el código base para construir un indicador de estado eléctrico controlado por teclas.',
+      'Primer reto colaborativo. En grupos de 3 o 4, modifiquen el código base para construir un indicador de estado eléctrico controlado por teclas.',
     kind: 'challenge',
     keyTakeaways: [
       'Aprenderán a leer eventos de teclado (pygame.KEYDOWN) como si fueran pulsadores físicos en pines digitales.',
@@ -283,7 +218,7 @@ pygame.quit()`,
     ],
     challenge: {
       id: 'reto-1',
-      badgeText: 'Reto 1 · 20 minutos · +100 XP',
+      badgeText: 'Reto 1 · Desafío Grupal · +100 XP',
       title: 'Semáforo de Laboratorio Interactivo',
       durationMinutes: 20,
       xpReward: 100,
@@ -307,23 +242,11 @@ pygame.quit()`,
       starterCode: `import pygame\n\npygame.init()\npantalla = pygame.display.set_mode((600, 400))\nreloj = pygame.time.Clock()\n\n# Estado inicial: Verde Nominal\ncolor_actual = (16, 185, 129)\nradio = 60\nejecutando = True\n\nwhile ejecutando:\n    for evento in pygame.event.get():\n        if evento.type == pygame.QUIT:\n            ejecutando = False\n        # TODO: Detectar evento.type == pygame.KEYDOWN\n        # y cambiar color_actual con K_1, K_2 y K_3\n\n    pantalla.fill((15, 23, 42))\n    pygame.draw.circle(pantalla, color_actual, (300, 200), radio)\n    pygame.display.flip()\n    reloj.tick(60)\n\npygame.quit()`,
       solutionCode: `import pygame\n\npygame.init()\npantalla = pygame.display.set_mode((600, 400))\nreloj = pygame.time.Clock()\n\ncolor_actual = (16, 185, 129)\nradio = 60\nejecutando = True\n\nwhile ejecutando:\n    for evento in pygame.event.get():\n        if evento.type == pygame.QUIT:\n            ejecutando = False\n        if evento.type == pygame.KEYDOWN:\n            if evento.key == pygame.K_1:\n                color_actual = (16, 185, 129)   # Verde Nominal\n            elif evento.key == pygame.K_2:\n                color_actual = (245, 158, 11)   # Ámbar Precaución\n            elif evento.key == pygame.K_3:\n                color_actual = (239, 68, 68)    # Rojo Falla\n            elif evento.key == pygame.K_SPACE:\n                radio = 90 if radio == 60 else 60\n\n    pantalla.fill((15, 23, 42))\n    pygame.draw.circle(pantalla, color_actual, (300, 200), radio)\n    pygame.display.flip()\n    reloj.tick(60)\n\npygame.quit()`,
     },
-    presenterNotes: {
-      talkingPoints: [
-        'Inicia el temporizador de 20 minutos en la barra superior de herramientas.',
-        'Recorre las mesas respondiendo dudas sobre sangría (`if` dentro de `for` dentro de `while`).',
-        'Cuando queden 3 minutos, pide que cada mesa muestre su pantalla funcionando y otorga +100 XP en el marcador.',
-      ],
-      groupDynamicTip:
-        'Si una mesa termina rápido, anímalos a intentar la Misión Bonus o ayudar como "mentores técnicos" a la mesa de al lado (+25 XP extra de colaboración).',
-      commonPitfall:
-        'Escribir `color_actual = ...` dentro del `while` pero fuera del `if`, reiniciando el color en cada fotograma.',
-    },
   },
   {
     id: 'slide-6-gameloop',
     number: 6,
     blockLabel: 'Bloque 2 · El Reloj a 60 Hz',
-    timeRange: '09:25 – 09:40',
     title: 'Anatomía del Game Loop: Un Ciclo de Escaneo a 60 Hz',
     subtitle:
       'Todo videojuego ejecuta la misma secuencia de 3 etapas en cada pulso de reloj (16.67 milisegundos). Explora el flujo paso a paso o déjalo correr en tiempo real.',
@@ -333,22 +256,11 @@ pygame.quit()`,
       'Etapa 2 (Actualizar Lógica): Calcula nuevas posiciones (x += vx), puntajes y colisiones.',
       'Etapa 3 (Renderizar): Limpia el lienzo, dibuja los componentes y ejecuta display.flip().',
     ],
-    presenterNotes: {
-      talkingPoints: [
-        'Usa el botón "Paso a Paso" en el diagrama interactivo para congelar el reloj y mostrar qué pasa en un solo ciclo de 16.67 ms.',
-        'Haz la analogía con un PLC o Arduino: leer entradas digitales, procesar lógica, escribir salidas.',
-      ],
-      groupDynamicTip:
-        'Pide que identifiquen en qué etapa del diagrama iría la ecuación `x = x + velocidad`. (Respuesta: Etapa 2, Actualizar Lógica).',
-      commonPitfall:
-        'Dibujar cosas antes de `pantalla.fill(...)`: el borrado de fondo taparía todo lo dibujado previamente.',
-    },
   },
   {
     id: 'slide-7-inputs',
     number: 7,
     blockLabel: 'Bloque 2 · Sensores de Entrada',
-    timeRange: '09:40 – 10:00',
     title: 'Interrupción por Flanco (KEYDOWN) vs. Muestreo Continuo (get_pressed)',
     subtitle:
       'En electrónica distinguimos entre detectar un flanco de subida y leer si un botón sigue presionado. Pygame ofrece exactamente ambos mecanismos.',
@@ -374,25 +286,14 @@ if teclas[pygame.K_DOWN]:
 # Limitadores de voltaje (Clamping) en bordes
 sonda.x = max(0, min(sonda.x, 600 - sonda.width))
 sonda.y = max(0, min(sonda.y, 400 - sonda.height))`,
-    presenterNotes: {
-      talkingPoints: [
-        'Conmuta el simulador entre "Flanco (KEYDOWN)" y "Muestreo (get_pressed)" para que vean la diferencia inmediata al mover la sonda.',
-        'Después de este bloque toca la pausa de café de 10:00 a 10:15 AM.',
-      ],
-      groupDynamicTip:
-        'Invita a dos docentes de distintas mesas a probar el simulador con WASD o flechas mientras el resto observa la telemetría de coordenadas.',
-      commonPitfall:
-        'Intentar mover un personaje fluido solo con `KEYDOWN` obliga al jugador a golpear la tecla 60 veces para avanzar.',
-    },
   },
   {
     id: 'slide-8-challenge-2',
     number: 8,
-    blockLabel: 'Bloque 2 · Reto Grupal 2 (Post-Pausa 10:15)',
-    timeRange: '10:15 – 10:40',
+    blockLabel: 'Bloque 2 · Reto Grupal 2',
     title: 'Desafío 2: Sonda de Pruebas con Turbo y Límites',
     subtitle:
-      'De regreso de la pausa (10:15 AM), cada equipo construirá un controlador fluido con botón de sobrecarga (Turbo) y contención estricta dentro del tablero.',
+      'En este segundo desafío, cada equipo construirá un controlador fluido con botón de sobrecarga (Turbo) y contención estricta dentro del tablero.',
     kind: 'challenge',
     keyTakeaways: [
       'Dominarás pygame.Rect(x, y, ancho, alto), la unidad estructural más útil de Pygame.',
@@ -400,7 +301,7 @@ sonda.y = max(0, min(sonda.y, 400 - sonda.height))`,
     ],
     challenge: {
       id: 'reto-2',
-      badgeText: 'Reto 2 · 20 minutos · +150 XP',
+      badgeText: 'Reto 2 · Desafío Grupal · +150 XP',
       title: 'Piloto de Sonda con Overdrive',
       durationMinutes: 20,
       xpReward: 150,
@@ -424,22 +325,11 @@ sonda.y = max(0, min(sonda.y, 400 - sonda.height))`,
       starterCode: `import pygame\n\npygame.init()\npantalla = pygame.display.set_mode((600, 400))\nreloj = pygame.time.Clock()\n\nsonda = pygame.Rect(280, 180, 40, 40)\nejecutando = True\n\nwhile ejecutando:\n    for evento in pygame.event.get():\n        if evento.type == pygame.QUIT:\n            ejecutando = False\n\n    teclas = pygame.key.get_pressed()\n    # TODO: Velocidad 9 si K_SPACE está presionado, si no 4\n    # TODO: Mover sonda.x y sonda.y con las flechas\n    # TODO: Evitar que salga de pantalla\n\n    pantalla.fill((15, 23, 42))\n    pygame.draw.rect(pantalla, (37, 99, 235), sonda)\n    pygame.display.flip()\n    reloj.tick(60)\n\npygame.quit()`,
       solutionCode: `import pygame\n\npygame.init()\npantalla = pygame.display.set_mode((600, 400))\nreloj = pygame.time.Clock()\n\nsonda = pygame.Rect(280, 180, 40, 40)\nejecutando = True\n\nwhile ejecutando:\n    for evento in pygame.event.get():\n        if evento.type == pygame.QUIT:\n            ejecutando = False\n\n    teclas = pygame.key.get_pressed()\n    turbo = teclas[pygame.K_SPACE]\n    vel = 9 if turbo else 4\n\n    if teclas[pygame.K_RIGHT]: sonda.x += vel\n    if teclas[pygame.K_LEFT]:  sonda.x -= vel\n    if teclas[pygame.K_DOWN]:  sonda.y += vel\n    if teclas[pygame.K_UP]:    sonda.y -= vel\n\n    # Truco profesional: clamp_ip mantiene el Rect dentro de la pantalla\n    sonda.clamp_ip(pantalla.get_rect())\n\n    color = (245, 158, 11) if turbo else (37, 99, 235)\n    pantalla.fill((15, 23, 42))\n    pygame.draw.rect(pantalla, color, sonda, border_radius=6)\n    pygame.display.flip()\n    reloj.tick(60)\n\npygame.quit()`,
     },
-    presenterNotes: {
-      talkingPoints: [
-        'Tip estrella para enseñarles: `sonda.clamp_ip(pantalla.get_rect())` hace todo el recorte de los 4 bordes en una sola línea legible.',
-        'Celebra la rotación de roles: asegúrate de que quien estaba mirando ahora esté escribiendo.',
-      ],
-      groupDynamicTip:
-        'Las mesas que logren el modo 2 jugadores pueden hacer una mini-carrera de 15 segundos entre sus dos integrantes.',
-      commonPitfall:
-        'Olvidar que `K_DOWN` suma en Y (`+=`) y `K_UP` resta en Y (`-=`). Es el error más natural al pensar en ejes cartesianos.',
-    },
   },
   {
     id: 'slide-9-collisions',
     number: 9,
     blockLabel: 'Bloque 3 · Colisiones y FSM',
-    timeRange: '10:40 – 11:05',
     title: 'Sensores de Barrera (colliderect) y Máquina de Estados (FSM)',
     subtitle:
       'Para convertir un movimiento en un verdadero videojuego solo faltan dos piezas que ustedes ya dominan: detección de contacto y una máquina de estados finitos.',
@@ -461,22 +351,11 @@ sonda.y = max(0, min(sonda.y, 400 - sonda.height))`,
             vidas -= 1
             if vidas <= 0:
                 estado = "SOBRECARGA"`,
-    presenterNotes: {
-      talkingPoints: [
-        'Activa "Mostrar Cajas Rect" en el simulador en vivo para que vean exactamente cómo Pygame calcula colisiones por intersección de rectángulos.',
-        'Muestra la transición de la Máquina de Estados en tiempo real chocando deliberadamente con una chispa roja.',
-      ],
-      groupDynamicTip:
-        'Desafía a la clase a ajustar los deslizadores de velocidad y tasa de aparición en el simulador hasta encontrar el "punto dulce" de dificultad.',
-      commonPitfall:
-        'Al detectar colisión con una chispa, si no la mueves o no das invulnerabilidad temporal, perderás todas las vidas en 3 frames (50 milisegundos).',
-    },
   },
   {
     id: 'slide-10-challenge-3',
     number: 10,
     blockLabel: 'Bloque 3 · Reto Grupal 3',
-    timeRange: '11:05 – 11:25',
     title: 'Desafío 3: Atrapa el Capacitor, Esquiva el Cortocircuito',
     subtitle:
       'Hora de ensamblar la mecánica principal del juego. Cada equipo implementará recolección de puntaje, reubicación aleatoria y protección de estado.',
@@ -487,7 +366,7 @@ sonda.y = max(0, min(sonda.y, 400 - sonda.height))`,
     ],
     challenge: {
       id: 'reto-3',
-      badgeText: 'Reto 3 · 20 minutos · +200 XP',
+      badgeText: 'Reto 3 · Desafío Grupal · +200 XP',
       title: 'Sistema de Recolección y Escudo Dieléctrico',
       durationMinutes: 20,
       xpReward: 200,
@@ -511,22 +390,11 @@ sonda.y = max(0, min(sonda.y, 400 - sonda.height))`,
       starterCode: `import pygame\nimport random\n\npygame.init()\npantalla = pygame.display.set_mode((600, 400))\nreloj = pygame.time.Clock()\n\njugador = pygame.Rect(280, 180, 36, 36)\ncapacitor = pygame.Rect(120, 120, 24, 24)\nchispa = pygame.Rect(450, 200, 26, 26)\nvx, vy = 4, 3\npuntaje = 0\nvidas = 3\n\nejecutando = True\nwhile ejecutando:\n    for evento in pygame.event.get():\n        if evento.type == pygame.QUIT:\n            ejecutando = False\n\n    teclas = pygame.key.get_pressed()\n    if teclas[pygame.K_RIGHT]: jugador.x += 5\n    if teclas[pygame.K_LEFT]:  jugador.x -= 5\n    if teclas[pygame.K_DOWN]:  jugador.y += 5\n    if teclas[pygame.K_UP]:    jugador.y -= 5\n    jugador.clamp_ip(pantalla.get_rect())\n\n    # TODO: Mover chispa y rebotar en bordes\n    # TODO: Detectar colliderect con capacitor y chispa\n\n    pantalla.fill((15, 23, 42))\n    pygame.draw.rect(pantalla, (37, 99, 235), jugador)\n    pygame.draw.rect(pantalla, (16, 185, 129), capacitor)\n    pygame.draw.rect(pantalla, (239, 68, 68), chispa)\n    pygame.display.flip()\n    reloj.tick(60)\n\npygame.quit()`,
       solutionCode: `import pygame\nimport random\n\npygame.init()\npantalla = pygame.display.set_mode((600, 400))\nfuente = pygame.font.SysFont("consolas", 22, bold=True)\nreloj = pygame.time.Clock()\n\njugador = pygame.Rect(280, 180, 36, 36)\ncapacitor = pygame.Rect(120, 120, 24, 24)\nchispa = pygame.Rect(450, 200, 26, 26)\nvx, vy = 4, 3\npuntaje = 0\nvidas = 3\n\nejecutando = True\nwhile ejecutando:\n    for evento in pygame.event.get():\n        if evento.type == pygame.QUIT:\n            ejecutando = False\n\n    if vidas > 0:\n        teclas = pygame.key.get_pressed()\n        if teclas[pygame.K_RIGHT]: jugador.x += 5\n        if teclas[pygame.K_LEFT]:  jugador.x -= 5\n        if teclas[pygame.K_DOWN]:  jugador.y += 5\n        if teclas[pygame.K_UP]:    jugador.y -= 5\n        jugador.clamp_ip(pantalla.get_rect())\n\n        chispa.x += vx\n        chispa.y += vy\n        if chispa.left <= 0 or chispa.right >= 600: vx *= -1\n        if chispa.top <= 0 or chispa.bottom >= 400: vy *= -1\n\n        if jugador.colliderect(capacitor):\n            puntaje += 10\n            capacitor.x = random.randint(20, 550)\n            capacitor.y = random.randint(20, 350)\n\n        if jugador.colliderect(chispa):\n            vidas -= 1\n            chispa.x, chispa.y = 40, 40\n\n    pantalla.fill((15, 23, 42))\n    pygame.draw.rect(pantalla, (37, 99, 235), jugador, border_radius=6)\n    pygame.draw.rect(pantalla, (16, 185, 129), capacitor, border_radius=4)\n    pygame.draw.rect(pantalla, (239, 68, 68), chispa, border_radius=13)\n    texto = fuente.render(f"Puntos: {puntaje}  Vidas: {vidas}", True, (248, 250, 252))\n    pantalla.blit(texto, (16, 12))\n    pygame.display.flip()\n    reloj.tick(60)\n\npygame.quit()`,
     },
-    presenterNotes: {
-      talkingPoints: [
-        'Recuerda a los grupos que `chispa.left` y `chispa.right` son propiedades mágicas incluidas en `pygame.Rect` que evitan sumar anchos a mano.',
-        'Quien logre llegar aquí ya construyó el 85% de un videojuego arcade completo.',
-      ],
-      groupDynamicTip:
-        'Pide que cada mesa pruebe el juego de otra mesa durante 1 minuto para dar retroalimentación de dificultad ("¿es muy fácil o imposible?").',
-      commonPitfall:
-        'Olvidar poner `chispa.x, chispa.y = ...` tras chocar provoca que en los siguientes frames siga chocando y pierda todas las vidas de golpe.',
-    },
   },
   {
     id: 'slide-11-fullgame',
     number: 11,
     blockLabel: 'Bloque 4 · Juego Final Funcional',
-    timeRange: '11:25 – 11:45',
     title: 'Proyecto Completo: "Cazador de Electrones" en 70 Líneas',
     subtitle:
       'Aquí tienen el código completo, limpio y listo para copiar: HUD con fuentes, múltiples chispas dinámicas, combo de energía, reinicio con tecla R y retroalimentación sonora.',
@@ -618,22 +486,11 @@ while ejecutando:
     reloj.tick(60)
 
 pygame.quit()`,
-    presenterNotes: {
-      talkingPoints: [
-        'Muestra cómo `nuevo_juego()` encapsula el reinicio limpio del sistema (como pulsar el botón físico RESET de una placa).',
-        'Haz clic en "Copiar código" y compártelo si algún grupo quiere partir de esta base para su modificación del torneo.',
-      ],
-      groupDynamicTip:
-        'Da 15 minutos de "Modificación Libre" para que cada mesa cambie al menos 2 reglas (ej. tamaño del jugador, premio dorado doble o velocidad extrema).',
-      commonPitfall:
-        'Asegúrate de que usen una versión moderna de Python (3.10+) y tengan `pip install pygame` instalado si corren localmente.',
-    },
   },
   {
     id: 'slide-12-bridge',
     number: 12,
     blockLabel: 'Bloque 4 · Torneo Express y Hardware Real',
-    timeRange: '11:45 – 12:00',
     title: 'Torneo de Mesas y el Puente hacia Arduino, ESP32 y Raspberry Pi',
     subtitle:
       'Lo que aprendieron hoy no termina en el teclado. El lunes pueden conectar potenciómetros, ultrasonidos o pulsadores reales a este mismo juego usando pyserial.',
@@ -654,16 +511,5 @@ if puerto.in_waiting > 0:
     if lectura.isdigit():
         # Mapea 0..1023 del ADC a 0..600 píxeles
         jugador.x = int((int(lectura) / 1023) * 560)`,
-    presenterNotes: {
-      talkingPoints: [
-        'Cierra con un mini torneo de 1 minuto por equipo: el vocero de cada mesa explica su modificación y juega una ronda ante el grupo.',
-        'Muestra el fragmento de `pyserial`: al ver cómo `(int(lectura) / 1023) * 560` convierte un ADC de 10 bits en píxeles, verán el potencial inmediato para sus clases.',
-        'Asigna los últimos puntos XP en la pestaña "Retos y Equipos" para coronar a la mesa ganadora.',
-      ],
-      groupDynamicTip:
-        'Pregunta final de cierre en plenario: "¿Qué práctica de su materia de electrónica podrían gamificar con Pygame el próximo semestre?"',
-      commonPitfall:
-        'Olvidar `timeout=0.01` en `serial.Serial` congelaría el Game Loop de Pygame esperando datos del puerto COM.',
-    },
   },
 ];

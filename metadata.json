@@ -1,6 +1,6 @@
 {
   "name": "Laboratorio Pygame · Taller de Videojuegos con Python",
-  "description": "Presentación interactiva y simulador en vivo para enseñar desarrollo de videojuegos con Python y Pygame a profesores de electrónica (08:00 a 12:00).",
+  "description": "Presentación interactiva y simulador en vivo para enseñar desarrollo de videojuegos con Python y Pygame a profesores de electrónica.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

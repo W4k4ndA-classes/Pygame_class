@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
-  MessageSquareText,
   Moon,
   Pause,
   Play,
@@ -17,8 +16,6 @@ interface WorkshopToolbarProps {
   onPrevSlide: () => void;
   onNextSlide: () => void;
   onSelectSlide: (index: number) => void;
-  showNotes: boolean;
-  onToggleNotes: () => void;
   isDarkMode: boolean;
   onToggleDarkMode: () => void;
   suggestedMinutes?: number;
@@ -30,8 +27,6 @@ export const WorkshopToolbar: React.FC<WorkshopToolbarProps> = ({
   onPrevSlide,
   onNextSlide,
   onSelectSlide,
-  showNotes,
-  onToggleNotes,
   isDarkMode,
   onToggleDarkMode,
   suggestedMinutes = 20,
@@ -62,10 +57,10 @@ export const WorkshopToolbar: React.FC<WorkshopToolbarProps> = ({
   const secs = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="border-b border-slate-200 bg-slate-100/80 dark:border-slate-800 dark:bg-slate-900/70">
-      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-6 py-2.5">
+    <div className="sticky top-0 z-20 md:static border-b border-slate-200 bg-slate-100/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 sm:gap-3 px-4 sm:px-6 py-2.5">
         {/* Slide Navigation */}
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={onPrevSlide}
@@ -73,18 +68,18 @@ export const WorkshopToolbar: React.FC<WorkshopToolbarProps> = ({
             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 whitespace-nowrap shrink-0"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
-            <span>Anterior</span>
+            <span className="hidden sm:inline">Anterior</span>
           </button>
 
           <select
             aria-label="Seleccionar diapositiva"
             value={currentSlideIndex}
             onChange={(e) => onSelectSlide(Number(e.target.value))}
-            className="max-w-[230px] sm:max-w-[300px] truncate rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="min-w-0 flex-1 sm:flex-initial sm:max-w-[320px] truncate rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           >
             {SLIDES.map((s, idx) => (
               <option key={s.id} value={idx}>
-                {s.number}/{totalSlides} · {s.timeRange} · {s.title}
+                {s.number}/{totalSlides} · {s.title}
               </option>
             ))}
           </select>
@@ -95,14 +90,14 @@ export const WorkshopToolbar: React.FC<WorkshopToolbarProps> = ({
             disabled={currentSlideIndex === totalSlides - 1}
             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 whitespace-nowrap shrink-0"
           >
-            <span>Siguiente</span>
+            <span className="hidden sm:inline">Siguiente</span>
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        {/* Classroom Challenge Timer + Facilitator Controls */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 dark:border-slate-700 dark:bg-slate-800">
+        {/* Classroom Challenge Timer + Theme Toggle */}
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="hidden md:flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 dark:border-slate-700 dark:bg-slate-800">
             <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               Temporizador
             </span>
@@ -137,19 +132,6 @@ export const WorkshopToolbar: React.FC<WorkshopToolbarProps> = ({
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={onToggleNotes}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-              showNotes
-                ? 'border-blue-600 bg-blue-50 text-blue-800 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
-            }`}
-          >
-            <MessageSquareText className="h-3.5 w-3.5" />
-            <span>Guía Docente</span>
-          </button>
 
           <button
             type="button"

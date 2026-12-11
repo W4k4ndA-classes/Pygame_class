@@ -41,16 +41,10 @@ export interface SlideDefinition {
   id: string;
   number: number;
   blockLabel: string;
-  timeRange: string;
   title: string;
   subtitle: string;
   kind: SlideKind;
   keyTakeaways: string[];
-  presenterNotes: {
-    talkingPoints: string[];
-    groupDynamicTip: string;
-    commonPitfall: string;
-  };
   codeTitle?: string;
   code?: string;
   annotations?: CodeAnnotation[];
@@ -77,10 +71,8 @@ export interface TeamScore {
 
 export interface AgendaBlock {
   id: string;
-  time: string;
-  duration: string;
   title: string;
-  type: 'teoria' | 'practica' | 'reto' | 'pausa' | 'torneo';
+  type: 'teoria' | 'practica' | 'reto' | 'torneo';
   description: string;
   deliverable: string;
   targetSlideIndex: number;
