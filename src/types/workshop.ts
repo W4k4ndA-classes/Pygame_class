@@ -2,6 +2,7 @@ export type AppView = 'presentacion' | 'simuladores' | 'equipos' | 'agenda';
 
 export type SlideKind =
   | 'hero'
+  | 'python-foundations'
   | 'hardware-translator'
   | 'rapid-prototyping'
   | 'sim-rgb-coords'
@@ -10,12 +11,46 @@ export type SlideKind =
   | 'sim-inputs'
   | 'sim-collisions-fsm'
   | 'full-game'
+  | 'quiz-workshop'
   | 'hardware-bridge';
 
 export interface CodeAnnotation {
   lineNumber: number;
   title: string;
   electronicsAnalogy: string;
+  explanation: string;
+  whyHere: string;
+  ifRemoved?: string;
+}
+
+export interface TheoryPoint {
+  heading: string;
+  body: string;
+  hardwareParallel: string;
+}
+
+export interface QuizQuestion {
+  id: string;
+  category: string;
+  prompt: string;
+  codeSnippet?: string;
+  options: {
+    id: string;
+    text: string;
+  }[];
+  correctOptionId: string;
+  explanation: string;
+}
+
+export interface CodePracticeActivity {
+  id: string;
+  title: string;
+  instruction: string;
+  codeBefore: string;
+  placeholder: string;
+  codeAfter: string;
+  acceptedAnswers: string[];
+  hint: string;
   explanation: string;
 }
 
@@ -45,9 +80,12 @@ export interface SlideDefinition {
   subtitle: string;
   kind: SlideKind;
   keyTakeaways: string[];
+  theoryPoints?: TheoryPoint[];
   codeTitle?: string;
   code?: string;
   annotations?: CodeAnnotation[];
+  quiz?: QuizQuestion;
+  practiceActivity?: CodePracticeActivity;
   challenge?: GroupChallenge;
 }
 
@@ -58,6 +96,7 @@ export interface HardwareMapping {
   pythonConcept: string;
   pythonCode: string;
   explanation: string;
+  whyItMatters: string;
   tryHint: string;
 }
 

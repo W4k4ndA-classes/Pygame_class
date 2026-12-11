@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Award,
+  BookOpen,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -15,9 +16,11 @@ import {
   HERO_IMAGE_PATH,
   WORKBENCH_IMAGE_PATH,
 } from '../data/workshopData';
-import { SlideDefinition, TeamScore } from '../types/workshop';
+import { SlideDefinition, TeamScore, TheoryPoint } from '../types/workshop';
 import { CodeBlock } from './CodeBlock';
 import { InteractiveClockDiagram } from './InteractiveClockDiagram';
+import { CodePracticeCard, InlineQuizCard } from './QuizCard';
+import { QuizWorkshopView } from './QuizWorkshopView';
 import {
   SimulatorCollisionFSM,
   SimulatorFullGame,
@@ -35,6 +38,47 @@ interface SlideViewProps {
   onGoToTeams: () => void;
 }
 
+const TheoryStrip: React.FC<{ points?: TheoryPoint[] }> = ({ points }) => {
+  if (!points || points.length === 0) return null;
+
+  const colsClass =
+    points.length === 1
+      ? 'grid-cols-1'
+      : points.length === 2
+      ? 'grid-cols-1 md:grid-cols-2'
+      : 'grid-cols-1 md:grid-cols-3';
+
+  return (
+    <section aria-label="Base teórica" className={`grid gap-4 ${colsClass}`}>
+      {points.map((pt) => (
+        <div
+          key={pt.heading}
+          className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+        >
+          <div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-blue-700 dark:text-blue-400">
+              <BookOpen className="h-3.5 w-3.5 shrink-0" />
+              <span>Concepto clave</span>
+            </div>
+            <h2 className="mt-1.5 font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+              {pt.heading}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              {pt.body}
+            </p>
+          </div>
+          <p className="mt-3 border-t border-slate-100 pt-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+            <strong className="font-medium text-slate-700 dark:text-slate-200">
+              En electrónica:
+            </strong>{' '}
+            {pt.hardwareParallel}
+          </p>
+        </div>
+      ))}
+    </section>
+  );
+};
+
 export const SlideView: React.FC<SlideViewProps> = ({
   slide,
   totalSlides,
@@ -49,6 +93,10 @@ export const SlideView: React.FC<SlideViewProps> = ({
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [benchImgFailed, setBenchImgFailed] = useState(false);
 
+  useEffect(() => {
+    setShowSolution(false);
+  }, [slide.id]);
+
   const activeMapping =
     HARDWARE_MAPPINGS.find((m) => m.id === selectedMappingId) ?? HARDWARE_MAPPINGS[0];
 
@@ -61,7 +109,9 @@ export const SlideView: React.FC<SlideViewProps> = ({
             {slide.blockLabel}
           </span>
           <span aria-hidden="true">·</span>
-          <span className="tabular-nums">Diapositiva {slide.number} de 12</span>
+          <span className="tabular-nums">
+            Diapositiva {slide.number} de {totalSlides}
+          </span>
         </div>
 
         <h1 className="mt-2 max-w-4xl text-balance font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl dark:text-slate-50">
@@ -135,12 +185,11 @@ export const SlideView: React.FC<SlideViewProps> = ({
             </div>
           </div>
 
-          {/* 4-column workshop overview strip below hero */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { metric: 'Python + Pygame', label: 'Prototipado rápido con código abierto y ligero' },
-              { metric: '0 experiencia', label: 'Requisito previo en programación requerido' },
-              { metric: '3 Retos + Torneo', label: 'Desafíos grupales con puntaje XP en vivo' },
+              { metric: '0 experiencia', label: 'Aprendizaje gradual desde variables hasta el juego' },
+              { metric: '3 Retos + Quizes', label: 'Prácticas en vivo y comprobación inmediata' },
               { metric: '1 Juego Real', label: 'Prototipo funcional ejecutable en cualquier PC' },
             ].map((kpi) => (
               <div
@@ -157,176 +206,242 @@ export const SlideView: React.FC<SlideViewProps> = ({
         </div>
       )}
 
-      {slide.kind === 'hardware-translator' && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-5 space-y-2.5">
-            {HARDWARE_MAPPINGS.map((item) => {
-              const isSelected = item.id === activeMapping.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setSelectedMappingId(item.id)}
-                  className={`w-full rounded-xl border p-4 text-left transition-colors ${
-                    isSelected
-                      ? 'border-blue-600 bg-blue-50/70 dark:border-blue-500 dark:bg-blue-950/50'
-                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
-                  }`}
-                >
-                  <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Electrónica · {item.electronicsSymbol}
-                  </div>
-                  <div className="mt-1 font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                    {item.electronicsConcept}
-                  </div>
-                  <div className="mt-1 text-xs font-medium text-blue-700 dark:text-blue-400">
-                    Equivale en Python a: {item.pythonConcept}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+      {slide.kind === 'python-foundations' && (
+        <div className="space-y-6">
+          <TheoryStrip points={slide.theoryPoints} />
 
-          <div className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
-                <div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">
-                    Equivalencia directa
-                  </div>
-                  <h2 className="font-display text-xl font-semibold text-slate-900 dark:text-slate-100">
-                    {activeMapping.pythonConcept}
-                  </h2>
-                </div>
-                <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                  {activeMapping.electronicsSymbol}
-                </span>
-              </div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+            <div className="lg:col-span-7">
+              {slide.code && (
+                <CodeBlock
+                  title={slide.codeTitle}
+                  code={slide.code}
+                  annotations={slide.annotations}
+                  maxHeightClass="max-h-[460px]"
+                />
+              )}
+            </div>
 
-              <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                {activeMapping.explanation}
-              </p>
+            <div className="lg:col-span-5 space-y-4">
+              {slide.quiz && <InlineQuizCard question={slide.quiz} />}
 
-              <CodeBlock
-                title={`ejemplo_${activeMapping.id}.py`}
-                code={activeMapping.pythonCode}
-              />
-
-              <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
-                <strong className="font-semibold">Regla práctica de laboratorio:</strong>{' '}
-                {activeMapping.tryHint}
+              <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  Para recordar antes del siguiente paso
+                </h3>
+                <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                  {slide.keyTakeaways.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {slide.kind === 'hardware-translator' && (
+        <div className="space-y-6">
+          <TheoryStrip points={slide.theoryPoints} />
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-5 space-y-2.5">
+              {HARDWARE_MAPPINGS.map((item) => {
+                const isSelected = item.id === activeMapping.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedMappingId(item.id)}
+                    className={`w-full rounded-xl border p-4 text-left transition-colors ${
+                      isSelected
+                        ? 'border-blue-600 bg-blue-50/70 dark:border-blue-500 dark:bg-blue-950/50'
+                        : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700'
+                    }`}
+                  >
+                    <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      Electrónica · {item.electronicsSymbol}
+                    </div>
+                    <div className="mt-1 font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                      {item.electronicsConcept}
+                    </div>
+                    <div className="mt-1 text-xs font-medium text-blue-700 dark:text-blue-400">
+                      En Python: {item.pythonConcept}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+                  <div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                      Equivalencia directa
+                    </div>
+                    <h2 className="font-display text-xl font-semibold text-slate-900 dark:text-slate-100">
+                      {activeMapping.pythonConcept}
+                    </h2>
+                  </div>
+                  <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                    {activeMapping.electronicsSymbol}
+                  </span>
+                </div>
+
+                <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  <strong className="font-semibold text-slate-900 dark:text-slate-100">
+                    Cómo funciona:
+                  </strong>{' '}
+                  {activeMapping.explanation}
+                </p>
+
+                <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                  <strong className="font-semibold text-slate-900 dark:text-slate-100">
+                    Por qué importa en Pygame:
+                  </strong>{' '}
+                  {activeMapping.whyItMatters}
+                </p>
+
+                <CodeBlock
+                  title={`ejemplo_${activeMapping.id}.py`}
+                  code={activeMapping.pythonCode}
+                />
+
+                <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3.5 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
+                  <strong className="font-semibold">Regla práctica:</strong>{' '}
+                  {activeMapping.tryHint}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {slide.practiceActivity && <CodePracticeCard activity={slide.practiceActivity} />}
         </div>
       )}
 
       {slide.kind === 'rapid-prototyping' && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-            <div className="space-y-4">
-              <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
-                Comparativa de Prototipado
-              </h2>
-              <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 text-slate-600 dark:bg-slate-950/60 dark:text-slate-400">
-                    <tr>
-                      <th className="px-3 py-2.5 font-semibold">Criterio</th>
-                      <th className="px-3 py-2.5 font-semibold text-blue-700 dark:text-blue-400">
-                        Python + Pygame
-                      </th>
-                      <th className="px-3 py-2.5 font-semibold">Motores C++ / Unity</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
-                    <tr>
-                      <td className="px-3 py-2.5 font-medium">Analogía</td>
-                      <td className="px-3 py-2.5">Protoboard sin soldar</td>
-                      <td className="px-3 py-2.5">PCB multicapa</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-2.5 font-medium">Primer círculo en pantalla</td>
-                      <td className="px-3 py-2.5 font-mono tabular-nums">18 líneas (2 min)</td>
-                      <td className="px-3 py-2.5 font-mono tabular-nums">Proyecto 2 GB + Setup</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-2.5 font-medium">Tiempo de prueba</td>
-                      <td className="px-3 py-2.5">Instantáneo (F5)</td>
-                      <td className="px-3 py-2.5">Compilación + Build</td>
-                    </tr>
-                    <tr>
-                      <td className="px-3 py-2.5 font-medium">Ideal para clase</td>
-                      <td className="px-3 py-2.5">Lógica pura visible</td>
-                      <td className="px-3 py-2.5">Producción comercial 3D</td>
-                    </tr>
-                  </tbody>
-                </table>
+        <div className="space-y-6">
+          <TheoryStrip points={slide.theoryPoints} />
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+            <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <div className="space-y-4">
+                <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  Comparativa de Prototipado
+                </h2>
+                <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-slate-50 text-slate-600 dark:bg-slate-950/60 dark:text-slate-400">
+                      <tr>
+                        <th className="px-3 py-2.5 font-semibold">Criterio</th>
+                        <th className="px-3 py-2.5 font-semibold text-blue-700 dark:text-blue-400">
+                          Python + Pygame
+                        </th>
+                        <th className="px-3 py-2.5 font-semibold">Motores C++ / Unity</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                      <tr>
+                        <td className="px-3 py-2.5 font-medium">Analogía</td>
+                        <td className="px-3 py-2.5">Protoboard sin soldar</td>
+                        <td className="px-3 py-2.5">PCB multicapa</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2.5 font-medium">Primer círculo en pantalla</td>
+                        <td className="px-3 py-2.5 font-mono tabular-nums">18 líneas</td>
+                        <td className="px-3 py-2.5 font-mono tabular-nums">Proyecto 2 GB + Setup</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2.5 font-medium">Tiempo de prueba</td>
+                        <td className="px-3 py-2.5">Instantáneo (F5)</td>
+                        <td className="px-3 py-2.5">Compilación + Build</td>
+                      </tr>
+                      <tr>
+                        <td className="px-3 py-2.5 font-medium">Ideal para aprender</td>
+                        <td className="px-3 py-2.5">Lógica pura visible</td>
+                        <td className="px-3 py-2.5">Producción comercial 3D</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <ul className="space-y-2.5 pt-2 text-sm text-slate-700 dark:text-slate-300">
+                  {slide.keyTakeaways.map((t) => (
+                    <li key={t} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <ul className="space-y-2.5 pt-2 text-sm text-slate-700 dark:text-slate-300">
-                {slide.keyTakeaways.map((t) => (
-                  <li key={t} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
-          </div>
 
-          <div className="lg:col-span-7">
-            {slide.code && (
-              <CodeBlock
-                title={slide.codeTitle}
-                code={slide.code}
-                annotations={slide.annotations}
-                maxHeightClass="max-h-[480px]"
-              />
-            )}
+            <div className="lg:col-span-7">
+              {slide.code && (
+                <CodeBlock
+                  title={slide.codeTitle}
+                  code={slide.code}
+                  annotations={slide.annotations}
+                  maxHeightClass="max-h-[480px]"
+                />
+              )}
+            </div>
           </div>
         </div>
       )}
 
-      {slide.kind === 'sim-rgb-coords' && <SimulatorRGBAndCoords />}
+      {slide.kind === 'sim-rgb-coords' && (
+        <div className="space-y-6">
+          <TheoryStrip points={slide.theoryPoints} />
+          <SimulatorRGBAndCoords />
+          {slide.quiz && <InlineQuizCard question={slide.quiz} />}
+        </div>
+      )}
 
       {slide.kind === 'clock-gameloop' && (
-        <div className="space-y-5">
+        <div className="space-y-6">
+          <TheoryStrip points={slide.theoryPoints} />
           <InteractiveClockDiagram />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {slide.keyTakeaways.map((item) => (
-              <div
-                key={item}
-                className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-              >
-                {item}
-              </div>
-            ))}
-          </div>
+          {slide.quiz && <InlineQuizCard question={slide.quiz} />}
         </div>
       )}
 
       {slide.kind === 'sim-inputs' && (
         <div className="space-y-6">
+          <TheoryStrip points={slide.theoryPoints} />
           <SimulatorInputModes />
           {slide.code && (
-            <CodeBlock title={slide.codeTitle} code={slide.code} maxHeightClass="max-h-72" />
+            <CodeBlock
+              title={slide.codeTitle}
+              code={slide.code}
+              annotations={slide.annotations}
+              maxHeightClass="max-h-96"
+            />
           )}
         </div>
       )}
 
       {slide.kind === 'sim-collisions-fsm' && (
         <div className="space-y-6">
+          <TheoryStrip points={slide.theoryPoints} />
           <SimulatorCollisionFSM />
           {slide.code && (
-            <CodeBlock title={slide.codeTitle} code={slide.code} maxHeightClass="max-h-64" />
+            <CodeBlock
+              title={slide.codeTitle}
+              code={slide.code}
+              annotations={slide.annotations}
+              maxHeightClass="max-h-96"
+            />
           )}
         </div>
       )}
 
       {slide.kind === 'challenge' && slide.challenge && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-          {/* Mission Brief & Roles */}
           <div className="lg:col-span-6 space-y-5">
             <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -370,7 +485,6 @@ export const SlideView: React.FC<SlideViewProps> = ({
               </div>
             </div>
 
-            {/* Roles + Quick XP Award Strip */}
             <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-blue-700 dark:text-blue-400" />
@@ -434,7 +548,6 @@ export const SlideView: React.FC<SlideViewProps> = ({
             </div>
           </div>
 
-          {/* Starter Code + Toggle Solution */}
           <div className="lg:col-span-6 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
@@ -463,79 +576,95 @@ export const SlideView: React.FC<SlideViewProps> = ({
       )}
 
       {slide.kind === 'full-game' && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-          <div className="lg:col-span-6">
-            {slide.code && (
-              <CodeBlock
-                title={slide.codeTitle}
-                code={slide.code}
-                maxHeightClass="max-h-[510px]"
-              />
-            )}
-          </div>
+        <div className="space-y-6">
+          <TheoryStrip points={slide.theoryPoints} />
 
-          <div className="lg:col-span-6 space-y-4">
-            <SimulatorFullGame />
-            <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
-                Ideas de Modificación Libre por Equipo
-              </h3>
-              <ul className="mt-2 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                <li>1. Cambiar el tamaño y color del jugador o aumentar la velocidad del Turbo a 11.</li>
-                <li>2. Hacer que cada 30 puntos aparezca un capacitor dorado que valga +30 puntos.</li>
-                <li>3. Invertir los controles por 5 segundos si chocas con una chispa especial.</li>
-              </ul>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+            <div className="lg:col-span-6">
+              {slide.code && (
+                <CodeBlock
+                  title={slide.codeTitle}
+                  code={slide.code}
+                  annotations={slide.annotations}
+                  maxHeightClass="max-h-[520px]"
+                />
+              )}
+            </div>
+
+            <div className="lg:col-span-6 space-y-4">
+              <SimulatorFullGame />
+              <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  Ideas de Modificación Libre por Equipo
+                </h3>
+                <ul className="mt-2 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                  <li>1. Cambiar el tamaño y color del jugador o aumentar la velocidad del Turbo a 11.</li>
+                  <li>2. Hacer que cada 30 puntos aparezca un capacitor dorado que valga +30 puntos.</li>
+                  <li>3. Invertir los controles por 5 segundos si chocas con una chispa especial.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       )}
 
+      {slide.kind === 'quiz-workshop' && <QuizWorkshopView />}
+
       {slide.kind === 'hardware-bridge' && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-6 overflow-hidden rounded-xl border border-slate-200 bg-slate-900 dark:border-slate-800">
-            {!benchImgFailed ? (
-              <img
-                src={WORKBENCH_IMAGE_PATH}
-                alt="Mesa de trabajo de electrónica con osciloscopio digital mostrando traza XY junto a laptop corriendo un prototipo de videojuego en Python Pygame"
-                referrerPolicy="no-referrer"
-                onError={() => setBenchImgFailed(true)}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full min-h-[300px] flex-col items-center justify-center p-8 text-center text-slate-200">
-                <Cpu className="h-12 w-12 text-blue-400" />
-                <p className="mt-3 font-display text-lg font-semibold">
-                  Puente Hardware + Pygame
-                </p>
-              </div>
-            )}
-          </div>
+        <div className="space-y-6">
+          <TheoryStrip points={slide.theoryPoints} />
 
-          <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
-            {slide.code && (
-              <CodeBlock title={slide.codeTitle} code={slide.code} maxHeightClass="max-h-60" />
-            )}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-6 overflow-hidden rounded-xl border border-slate-200 bg-slate-900 dark:border-slate-800">
+              {!benchImgFailed ? (
+                <img
+                  src={WORKBENCH_IMAGE_PATH}
+                  alt="Mesa de trabajo de electrónica con osciloscopio digital mostrando traza XY junto a laptop corriendo un prototipo de videojuego en Python Pygame"
+                  referrerPolicy="no-referrer"
+                  onError={() => setBenchImgFailed(true)}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full min-h-[300px] flex-col items-center justify-center p-8 text-center text-slate-200">
+                  <Cpu className="h-12 w-12 text-blue-400" />
+                  <p className="mt-3 font-display text-lg font-semibold">
+                    Puente Hardware + Pygame
+                  </p>
+                </div>
+              )}
+            </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-              <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
-                Próximos pasos para sus clases de Electrónica
-              </h2>
-              <ul className="mt-3 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
-                {slide.keyTakeaways.map((t) => (
-                  <li key={t} className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 border-t border-slate-100 pt-4 dark:border-slate-800">
-                <button
-                  type="button"
-                  onClick={onGoToTeams}
-                  className="rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800"
-                >
-                  Ir al Podio Final y Puntajes XP
-                </button>
+            <div className="lg:col-span-6 flex flex-col justify-between space-y-5">
+              {slide.code && (
+                <CodeBlock
+                  title={slide.codeTitle}
+                  code={slide.code}
+                  annotations={slide.annotations}
+                  maxHeightClass="max-h-72"
+                />
+              )}
+
+              <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <h2 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+                  Próximos pasos para sus clases de Electrónica
+                </h2>
+                <ul className="mt-3 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                  {slide.keyTakeaways.map((t) => (
+                    <li key={t} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-4 border-t border-slate-100 pt-4 dark:border-slate-800">
+                  <button
+                    type="button"
+                    onClick={onGoToTeams}
+                    className="rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800"
+                  >
+                    Ir al Podio Final y Puntajes XP
+                  </button>
+                </div>
               </div>
             </div>
           </div>
